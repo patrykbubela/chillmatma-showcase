@@ -27,7 +27,6 @@ services:
       - db_volume:/app/db
       - static_volume:/app/staticfiles
       - media_volume:/app/media
-      - ./import:/app/import
       - ./export:/app/export
     networks:
       - backend

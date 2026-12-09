@@ -23,8 +23,8 @@ COPY . /app/
 COPY --from=builder /app/static/css/styles.css /app/static/css/styles.css
 COPY --from=builder /app/static/katex/ /app/static/katex/
 
-RUN mkdir -p db media staticfiles import export && \
-  chown app:app db media staticfiles import export
+RUN mkdir -p db media staticfiles export && \
+  chown app:app db media staticfiles export
 
 USER app:app
 EXPOSE 8000
