@@ -10,7 +10,7 @@ WORKDIR /app
 COPY requirements.txt  /app/
 RUN pip install --no-cache-dir -r requirements.txt
 
-FROM node:26.13.1-trixie-slim@sha256:73c2e404ecdc6a8a8d7febe36ac62fab221fb61627659334a8855a2c198da7a0 AS builder
+FROM node:26.14.0-trixie-slim@sha256:0266f6c9d930c7e62881a56f737231ea23fc02b0e96703da0784a09032f71389 AS builder
 WORKDIR /app
 COPY package.json package-lock.json /app/
 RUN npm ci --omit=dev
