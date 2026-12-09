@@ -10,14 +10,18 @@ WORKDIR /app
 COPY requirements.txt  /app/
 RUN pip install --no-cache-dir -r requirements.txt
 
-FROM base AS builder
+FROM node:26.13.1-trixie-slim@sha256:73c2e404ecdc6a8a8d7febe36ac62fab221fb61627659334a8855a2c198da7a0 AS builder
+WORKDIR /app
+COPY package.json package-lock.json /app/
+RUN npm ci --omit=dev
+RUN npm run build:katex
 COPY . /app/
-RUN tailwindcss_install && \
-  tailwindcss -i theme/static_src/src/styles.css -o theme/static/css/dist/styles.css --minify
+RUN npm run build:css
 
 FROM base AS prod
 COPY . /app/
-COPY --from=builder /app/theme/static/css/dist/ /app/theme/static/css/dist/
+COPY --from=builder /app/static/css/styles.css /app/static/css/styles.css
+COPY --from=builder /app/static/katex/ /app/static/katex/
 
 RUN mkdir -p db media staticfiles import export && \
   chown app:app db media staticfiles import export
@@ -35,12 +39,9 @@ COPY requirements-dev.txt /app/
 
 RUN pip install --no-cache-dir -r requirements-dev.txt
 
-RUN tailwindcss_install
-
 EXPOSE 8000
 
 CMD ["sh", "-c", \
   "python manage.py migrate && \
-  python manage.py tailwind build && \
   python manage.py collectstatic --noinput && \
   exec gunicorn --bind 0.0.0.0:8000 --reload --workers 1 --timeout 0 --threads 4 chillmatma.wsgi:application"]

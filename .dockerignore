@@ -21,4 +21,5 @@ node_modules/
 .vscode/
 .idea/
 .prettierrc
-theme/static/css/dist/
+static/css/styles.css
+static/katex/

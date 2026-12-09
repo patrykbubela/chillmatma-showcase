@@ -1,8 +1,9 @@
 /import
 /export
 /node_modules
-/package*.json
 *.tar.gz
+/static/css/styles.css
+/static/katex/
 # Created by https://www.toptal.com/developers/gitignore/api/python,django,linux,windows,visualstudiocode
 # Edit at https://www.toptal.com/developers/gitignore?templates=python,django,linux,windows,visualstudiocode
 

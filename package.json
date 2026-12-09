@@ -1,0 +1,18 @@
+{
+  "private": true,
+  "scripts": {
+    "build:katex": "rm -rf static/katex && mkdir -p static/katex && cp -r node_modules/katex/dist/* static/katex/",
+    "build:css": "tailwindcss -i static_src/styles.css -o static/css/styles.css --minify",
+    "watch:css": "tailwindcss -i static_src/styles.css -o static/css/styles.css --watch"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.1",
+    "prettier-plugin-jinja-template": "^2.2.0",
+    "prettier-plugin-tailwindcss": "^0.8.1"
+  },
+  "dependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "katex": "^0.19.1",
+    "tailwindcss": "^4.3.5"
+  }
+}

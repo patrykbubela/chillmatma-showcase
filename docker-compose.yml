@@ -2,8 +2,7 @@ name: chillmatma
 
 services:
   chillmatma-django:
-    build:
-      target: prod
+    image: ${CHILLMATMA_IMAGE:-ghcr.io/patrykbubela/chillmatma:latest}
     container_name: chillmatma_django
     user: "10001:10001"
     restart: unless-stopped
