@@ -6,7 +6,7 @@
     "watch:css": "tailwindcss -i static_src/styles.css -o static/css/styles.css --watch"
   },
   "devDependencies": {
-    "prettier": "^3.10.1",
+    "prettier": "^3.10.2",
     "prettier-plugin-jinja-template": "^2.2.0",
     "prettier-plugin-tailwindcss": "^0.8.1"
   },
