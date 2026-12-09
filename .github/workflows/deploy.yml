@@ -76,6 +76,7 @@ jobs:
           docker compose --profile prod pull
           docker compose --profile prod up -d --remove-orphans
           sleep 10
+          docker exec chillmatma_nginx nginx -s reload
           for c in chillmatma_django chillmatma_nginx chillmatma_tunnel; do
             state=$(docker inspect -f '{{.State.Status}}:{{.State.Restarting}}' "$c")
             if [ "$state" != "running:false" ]; then
